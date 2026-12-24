@@ -1,0 +1,3 @@
+# Uses the same CPU PyTorch + Transformers + SoundFile stack as ai_engine/asr/requirements.txt.
+-r ../asr/requirements.txt
+-r ../forms/requirements.txt

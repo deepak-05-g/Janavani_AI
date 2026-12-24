@@ -1,0 +1,95 @@
+{"id":"name-01","field":"applicant_name","kn":"ನನ್ನ ಹೆಸರು ರಮೇಶ್","expected":{"applicant_name":"Ramesh"}}
+{"id":"name-02","field":"applicant_name","kn":"ನನ್ನ ಹೆಸರು ಕಾವ್ಯಾ","expected":{"applicant_name":"Kavya"}}
+{"id":"name-03","field":"applicant_name","kn":"ಗೀತಾ","expected":{"applicant_name":"Gita"}}
+{"id":"name-04","field":"applicant_name","kn":"ಅರ್ಜಿದಾರರ ಹೆಸರು ಮಂಜುನಾಥ್","expected":{"applicant_name":"Manjunath"}}
+{"id":"name-05","field":"applicant_name","kn":"ನನ್ನ ಹೆಸರು ದೀಪಾ","expected":{"applicant_name":"Dipa"}}
+{"id":"name-06","field":"applicant_name","kn":"ನನ್ನ ಹೆಸರು K. ಕಿರಣ್","expected":{"applicant_name":"K. Kiran"}}
+{"id":"name-07","field":"applicant_name","kn":"ನನ್ನ ಹೆಸರು ಗೊತ್ತಿಲ್ಲ","expected":{},"source_status":"missing"}
+{"id":"name-08","field":"applicant_name","kn":"ರಮೇಶ್ ಅಥವಾ ಸುರೇಶ್","expected":{},"source_status":"ambiguous"}
+{"id":"name-09","field":"applicant_name","kn":"ನನ್ನ ಹೆಸರು ರಮೇಶ್ 42","expected":{},"source_status":"invalid"}
+{"id":"age-01","field":"age","kn":"ನನ್ನ ವಯಸ್ಸು ಮೂವತ್ತೆರಡು ವರ್ಷ","expected":{"age":32}}
+{"id":"age-02","field":"age","kn":"ನನಗೆ ೨೫ ವರ್ಷ","expected":{"age":25}}
+{"id":"age-03","field":"age","kn":"ಹದಿನೆಂಟು ವರ್ಷ","expected":{"age":18}}
+{"id":"age-04","field":"age","kn":"ನಲವತ್ತೆಂಟು","expected":{"age":48}}
+{"id":"age-05","field":"age","kn":"ಅರವತ್ತೊಂದು ವರ್ಷಗಳು","expected":{"age":61}}
+{"id":"age-06","field":"age","kn":"ನೂರ ಇಪ್ಪತ್ತು ವರ್ಷ","expected":{"age":120}}
+{"id":"age-07","field":"age","kn":"ಹದಿನೇಳು ವರ್ಷ","expected":{},"source_status":"invalid"}
+{"id":"age-08","field":"age","kn":"ಮೂವತ್ತು ಅಥವಾ ಮೂವತ್ತೊಂದು","expected":{},"source_status":"ambiguous"}
+{"id":"age-09","field":"age","kn":"೩೨.೫ ವರ್ಷ","expected":{},"source_status":"invalid"}
+{"id":"age-10","field":"age","kn":"೧೨೧ ವರ್ಷ","expected":{},"source_status":"invalid"}
+{"id":"village-01","field":"village","kn":"ನನ್ನ ಗ್ರಾಮ ಶಿವಪುರ","expected":{"village":"Shivapura"}}
+{"id":"village-02","field":"village","kn":"ದೇವಪುರ ಗ್ರಾಮ","expected":{"village":"Devapura"}}
+{"id":"village-03","field":"village","kn":"ನನ್ನ ಊರು ಆನಂದಪುರ","expected":{"village":"Anandapura"}}
+{"id":"village-04","field":"village","kn":"ನವಗ್ರಾಮ","expected":{"village":"Navagrama"}}
+{"id":"village-05","field":"village","kn":"ನನ್ನ ಗ್ರಾಮದ ಹೆಸರು ಕಮಲಾಪುರ","expected":{"village":"Kamalapura"}}
+{"id":"village-06","field":"village","kn":"ನನ್ನ ಊರು ಚಂದ್ರಪುರ","expected":{"village":"Chandrapura"}}
+{"id":"village-07","field":"village","kn":"ನನ್ನ ಗ್ರಾಮ","expected":{},"source_status":"missing"}
+{"id":"village-08","field":"village","kn":"ಶಿವಪುರ ಅಥವಾ ದೇವಪುರ","expected":{},"source_status":"ambiguous"}
+{"id":"district-01","field":"district","kn":"ನನ್ನ ಜಿಲ್ಲೆ ಮೈಸೂರು","expected":{"district":"Mysuru"}}
+{"id":"district-02","field":"district","kn":"ಬೆಳಗಾವಿ ಜಿಲ್ಲೆ","expected":{"district":"Belagavi"}}
+{"id":"district-03","field":"district","kn":"ಮಂಡ್ಯ","expected":{"district":"Mandya"}}
+{"id":"district-04","field":"district","kn":"ಜಿಲ್ಲೆ ಧಾರವಾಡ","expected":{"district":"Dharwad"}}
+{"id":"district-05","field":"district","kn":"ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ ಜಿಲ್ಲೆ","expected":{"district":"Bengaluru Rural"}}
+{"id":"district-06","field":"district","kn":"ಶಿವಮೊಗ್ಗ ಜಿಲ್ಲೆ","expected":{"district":"Shivamogga"}}
+{"id":"district-07","field":"district","kn":"ಜಿಲ್ಲೆ ಗೊತ್ತಿಲ್ಲ","expected":{},"source_status":"missing"}
+{"id":"survey-01","field":"survey_number","kn":"ಸರ್ವೆ ಸಂಖ್ಯೆ ೦೦೭/೦೨A","expected":{"survey_number":"007/02A"}}
+{"id":"survey-02","field":"survey_number","kn":"ಸರ್ವೇ ಸಂಖ್ಯೆ ೦೧೨ - ೦೩/B","expected":{"survey_number":"012 - 03/B"}}
+{"id":"survey-03","field":"survey_number","kn":"ಸೊನ್ನೆ ಸೊನ್ನೆ ಏಳು ಸ್ಲ್ಯಾಶ್ ಎರಡು","expected":{"survey_number":"007/2"}}
+{"id":"survey-04","field":"survey_number","kn":"೧೨೩/೪/೦೫","expected":{"survey_number":"123/4/05"}}
+{"id":"survey-05","field":"survey_number","kn":"೦೦೧-B","expected":{"survey_number":"001-B"}}
+{"id":"survey-06","field":"survey_number","kn":"ನನ್ನ ಸರ್ವೆ ಸಂಖ್ಯೆ 8 / 02b","expected":{"survey_number":"8 / 02b"}}
+{"id":"survey-07","field":"survey_number","kn":"೦೦೭//೨","expected":{},"source_status":"invalid"}
+{"id":"survey-08","field":"survey_number","kn":"೭ ೨","expected":{},"source_status":"ambiguous"}
+{"id":"survey-09","field":"survey_number","kn":"ಇಪ್ಪತ್ತೇಳು","expected":{},"source_status":"invalid"}
+{"id":"area-01","field":"land_area","kn":"ಎರಡೂವರೆ ಎಕರೆ","expected":{"land_area":2.5,"land_unit":"acres"}}
+{"id":"area-02","field":"land_area","kn":"೨.೫ ಎಕರೆ","expected":{"land_area":2.5,"land_unit":"acres"}}
+{"id":"area-03","field":"land_area","kn":"ಎರಡು ಪಾಯಿಂಟ್ ಐದು ಎಕರೆ","expected":{"land_area":2.5,"land_unit":"acres"}}
+{"id":"area-04","field":"land_area","kn":"ಎರಡೂ ಮುಕ್ಕಾಲು ಎಕರೆ","expected":{"land_area":2.75,"land_unit":"acres"}}
+{"id":"area-05","field":"land_area","kn":"ಅರ್ಧ ಹೆಕ್ಟೇರ್","expected":{"land_area":0.5,"land_unit":"hectares"}}
+{"id":"area-06","field":"land_area","kn":"ಕಾಲು ಎಕರೆ","expected":{"land_area":0.25,"land_unit":"acres"}}
+{"id":"area-07","field":"land_area","kn":"ನನ್ನ ಬಳಿ ಎರಡು ಎಕರೆ ಜಮೀನು ಇದೆ","expected":{"land_area":2.0,"land_unit":"acres"}}
+{"id":"area-08","field":"land_area","kn":"೩ ೧/೨ ಎಕರೆ","expected":{"land_area":3.5,"land_unit":"acres"}}
+{"id":"area-09","field":"land_area","kn":"ಒಂದೂವರೆ","expected":{"land_area":1.5}}
+{"id":"area-10","field":"land_area","kn":"೩½ ಎಕರೆ","expected":{"land_area":3.5,"land_unit":"acres"}}
+{"id":"area-11","field":"land_area","kn":"ಸುಮಾರು ಎರಡು ಎಕರೆ","expected":{},"source_status":"ambiguous"}
+{"id":"area-12","field":"land_area","kn":"೦ ಎಕರೆ","expected":{},"source_status":"invalid"}
+{"id":"area-13","field":"land_area","kn":"ಎಕರೆ","expected":{},"source_status":"missing"}
+{"id":"area-14","field":"land_area","kn":"೨ ರಿಂದ ೩ ಎಕರೆ","expected":{},"source_status":"ambiguous"}
+{"id":"area-15","field":"land_area","kn":"೩ ಗುಂಟೆ","expected":{},"source_status":"invalid"}
+{"id":"unit-01","field":"land_unit","kn":"ಎಕರೆ","expected":{"land_unit":"acres"}}
+{"id":"unit-02","field":"land_unit","kn":"ಅಳತೆ ಎಕರೆಗಳು","expected":{"land_unit":"acres"}}
+{"id":"unit-03","field":"land_unit","kn":"ಹೆಕ್ಟೇರ್","expected":{"land_unit":"hectares"}}
+{"id":"unit-04","field":"land_unit","kn":"ಹೆಕ್ಟೇರುಗಳು","expected":{"land_unit":"hectares"}}
+{"id":"unit-05","field":"land_unit","kn":"ಎಕರೆ ಮತ್ತು ಹೆಕ್ಟೇರ್","expected":{},"source_status":"ambiguous"}
+{"id":"unit-06","field":"land_unit","kn":"ಗುಂಟೆ","expected":{},"source_status":"unsupported"}
+{"id":"crop-01","field":"crop_type","kn":"ನಾನು ಭತ್ತ ಬೆಳೆಯುತ್ತೇನೆ","expected":{"crop_type":"Paddy"}}
+{"id":"crop-02","field":"crop_type","kn":"ನಾನು ರಾಗಿಯನ್ನು ಬಿತ್ತುತ್ತೇನೆ","expected":{"crop_type":"Finger millet"}}
+{"id":"crop-03","field":"crop_type","kn":"ಮೆಕ್ಕೆ ಜೋಳ","expected":{"crop_type":"Maize"}}
+{"id":"crop-04","field":"crop_type","kn":"ನನ್ನ ಬೆಳೆ ಕಬ್ಬು","expected":{"crop_type":"Sugarcane"}}
+{"id":"crop-05","field":"crop_type","kn":"ಕಡಲೆಕಾಯಿ","expected":{"crop_type":"Groundnut"}}
+{"id":"crop-06","field":"crop_type","kn":"ನಾನು ಹತ್ತಿ ಬೆಳೆಯುತ್ತೇನೆ","expected":{"crop_type":"Cotton"}}
+{"id":"crop-07","field":"crop_type","kn":"ಜೋಳ","expected":{"crop_type":"Sorghum"}}
+{"id":"crop-08","field":"crop_type","kn":"ಸಜ್ಜೆ","expected":{"crop_type":"Pearl millet"}}
+{"id":"crop-09","field":"crop_type","kn":"ಭತ್ತ ಮತ್ತು ರಾಗಿ","expected":{},"source_status":"ambiguous"}
+{"id":"crop-10","field":"crop_type","kn":"ಭತ್ತ ಅಲ್ಲ","expected":{},"source_status":"invalid"}
+{"id":"crop-11","field":"crop_type","kn":"ಅಪರಿಚಿತ ಬೆಳೆ","expected":{},"source_status":"unsupported"}
+{"id":"amount-01","field":"requested_loan_amount","kn":"ನನಗೆ ಐವತ್ತು ಸಾವಿರ ರೂಪಾಯಿ ಸಾಲ ಬೇಕು","expected":{"requested_loan_amount":50000}}
+{"id":"amount-02","field":"requested_loan_amount","kn":"ಒಂದು ಲಕ್ಷ ರೂಪಾಯಿ","expected":{"requested_loan_amount":100000}}
+{"id":"amount-03","field":"requested_loan_amount","kn":"ಒಂದೂವರೆ ಲಕ್ಷ","expected":{"requested_loan_amount":150000}}
+{"id":"amount-04","field":"requested_loan_amount","kn":"ಒಂದು ಲಕ್ಷ ಇಪ್ಪತ್ತೈದು ಸಾವಿರ","expected":{"requested_loan_amount":125000}}
+{"id":"amount-05","field":"requested_loan_amount","kn":"₹೧,೨೫,೦೦೦","expected":{"requested_loan_amount":125000}}
+{"id":"amount-06","field":"requested_loan_amount","kn":"ಸಾಲದ ಮೊತ್ತ ₹25,500","expected":{"requested_loan_amount":25500}}
+{"id":"amount-07","field":"requested_loan_amount","kn":"ಎರಡು ಲಕ್ಷ ಐವತ್ತು ಸಾವಿರ ರೂಪಾಯಿ","expected":{"requested_loan_amount":250000}}
+{"id":"amount-08","field":"requested_loan_amount","kn":"ಇನ್ನೂರು ರೂಪಾಯಿ","expected":{"requested_loan_amount":200}}
+{"id":"amount-09","field":"requested_loan_amount","kn":"−೧೦೦ ರೂಪಾಯಿ","expected":{},"source_status":"invalid"}
+{"id":"amount-10","field":"requested_loan_amount","kn":"₹೫೦,೦೦","expected":{},"source_status":"invalid"}
+{"id":"amount-11","field":"requested_loan_amount","kn":"೨೫೦೦೦.೫೦ ರೂಪಾಯಿ","expected":{},"source_status":"invalid"}
+{"id":"amount-12","field":"requested_loan_amount","kn":"ನನಗೆ ಸಾಲ ಬೇಕು","expected":{},"source_status":"missing"}
+{"id":"purpose-01","field":"loan_purpose","kn":"ಬೀಜ ಖರೀದಿಸಲು ಸಾಲ ಬೇಕು","expected":{"loan_purpose":"Buy seeds"}}
+{"id":"purpose-02","field":"loan_purpose","kn":"ಗೊಬ್ಬರ ಖರೀದಿಸಲು","expected":{"loan_purpose":"Buy fertilizer"}}
+{"id":"purpose-03","field":"loan_purpose","kn":"ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ ಖರೀದಿಸಲು ಸಾಲ ಬೇಕು","expected":{"loan_purpose":"Buy seeds and fertilizer"}}
+{"id":"purpose-04","field":"loan_purpose","kn":"ಹನಿ ನೀರಾವರಿ ವ್ಯವಸ್ಥೆ ಅಳವಡಿಸಲು ಹಣ ಬೇಕು","expected":{"loan_purpose":"Install drip irrigation"}}
+{"id":"purpose-05","field":"loan_purpose","kn":"ಹೊಲಕ್ಕೆ ಬೇಲಿ ಹಾಕಲು ಸಾಲ ಬೇಕು","expected":{"loan_purpose":"Fence the field"}}
+{"id":"purpose-06","field":"loan_purpose","kn":"ಕೃಷಿ ಕೂಲಿ ಕೊಡಲು","expected":{"loan_purpose":"Pay for farm labor"}}
+{"id":"purpose-07","field":"loan_purpose","kn":"ಸಾಲದ ಉದ್ದೇಶ ಗೊತ್ತಿಲ್ಲ","expected":{},"source_status":"missing"}
+{"id":"purpose-08","field":"loan_purpose","kn":"ಕುರಿ ಸಾಕಣೆಗಾಗಿ","expected":{},"source_status":"unsupported"}

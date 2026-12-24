@@ -1,0 +1,7 @@
+# Install the matching CPU torch/torchaudio pair from the PyTorch index first.
+# The translation requirements supply Transformers and Hugging Face Hub.
+-r ../translation/requirements.txt
+torchaudio==2.9.1
+soundfile==0.13.1
+onnx==1.20.1
+onnxruntime==1.20.1

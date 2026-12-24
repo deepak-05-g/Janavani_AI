@@ -1,0 +1,75 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+local.properties
+keystore.properties
+secrets/
+
+# Windows, macOS, and editor state
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Python environments, caches, and test output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Android, web, and generated build output
+.gradle/
+.kotlin/
+.cxx/
+.externalNativeBuild/
+.android/
+captures/
+build/
+node_modules/
+dist/
+coverage/
+*.apk
+*.aab
+*.log
+
+# Local databases and their journals
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.sqlcipher
+*.sqlcipher-*
+pgdata/
+
+# Local models, experiment output, and private audio
+artifacts/
+checkpoints/
+.cache/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.onnx.data
+*.ort
+*.nemo
+*.tflite

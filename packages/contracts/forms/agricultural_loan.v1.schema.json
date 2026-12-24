@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agricultural loan application",
+  "type": "object",
+  "additionalProperties": false,
+  "x-template-id": "agricultural_loan",
+  "x-version": 1,
+  "x-question-order": [
+    "applicant_name", "age", "village", "district", "survey_number",
+    "land_area", "land_unit", "crop_type", "requested_loan_amount", "loan_purpose"
+  ],
+  "required": [
+    "applicant_name", "age", "village", "district", "survey_number",
+    "land_area", "land_unit", "crop_type", "requested_loan_amount", "loan_purpose"
+  ],
+  "properties": {
+    "applicant_name": {
+      "title": "Applicant name",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "x-question-kn": "ಅರ್ಜಿದಾರರ ಪೂರ್ಣ ಹೆಸರು ಏನು?",
+      "x-extractor": "name",
+      "x-prefixes": ["ನನ್ನ ಹೆಸರು", "ಅರ್ಜಿದಾರರ ಹೆಸರು", "my name is", "applicant name is", "applicant name", "i am"]
+    },
+    "age": {
+      "title": "Age",
+      "type": "integer",
+      "minimum": 18,
+      "maximum": 120,
+      "x-question-kn": "ನಿಮ್ಮ ವಯಸ್ಸು ಎಷ್ಟು ವರ್ಷ?",
+      "x-extractor": "number",
+      "x-prefixes": ["ನನ್ನ ವಯಸ್ಸು", "ನನಗೆ", "my age is", "age is", "age", "i am", "i'm"],
+      "x-suffixes": ["ವರ್ಷ ವಯಸ್ಸು", "ವರ್ಷಗಳು", "ವರ್ಷ", "years old", "year old", "years", "year"]
+    },
+    "village": {
+      "title": "Village",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "x-question-kn": "ನಿಮ್ಮ ಗ್ರಾಮದ ಹೆಸರು ಏನು?",
+      "x-extractor": "name",
+      "x-prefixes": ["ನನ್ನ ಗ್ರಾಮದ ಹೆಸರು", "ನನ್ನ ಗ್ರಾಮ", "ನನ್ನ ಊರು", "my village is", "village is", "village", "i am from"],
+      "x-suffixes": ["ಗ್ರಾಮ", "ಊರು", "village"]
+    },
+    "district": {
+      "title": "District",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "x-question-kn": "ನಿಮ್ಮ ಜಿಲ್ಲೆ ಯಾವುದು?",
+      "x-extractor": "name",
+      "x-prefixes": ["ನನ್ನ ಜಿಲ್ಲೆ", "ಜಿಲ್ಲೆ", "my district is", "district is", "district"],
+      "x-suffixes": ["ಜಿಲ್ಲೆ", "district"],
+      "x-aliases": {
+        "Mysuru": ["ಮೈಸೂರು", "Mysore"],
+        "Belagavi": ["ಬೆಳಗಾವಿ", "Belgaum"],
+        "Mandya": ["ಮಂಡ್ಯ"],
+        "Dharwad": ["ಧಾರವಾಡ", "Dharwar"],
+        "Tumakuru": ["ತುಮಕೂರು", "Tumkur"],
+        "Bengaluru Urban": ["ಬೆಂಗಳೂರು ನಗರ", "Bangalore Urban"],
+        "Bengaluru Rural": ["ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ", "Bangalore Rural"],
+        "Hassan": ["ಹಾಸನ"],
+        "Shivamogga": ["ಶಿವಮೊಗ್ಗ", "Shimoga"]
+      }
+    },
+    "survey_number": {
+      "title": "Survey number",
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[0-9]+[A-Za-z]?(?:[ \\t]*[/-][ \\t]*(?:[0-9]+[A-Za-z]?|[A-Za-z]))*$",
+      "x-question-kn": "ಜಮೀನಿನ ಸರ್ವೆ ಸಂಖ್ಯೆ ಏನು? ಸೊನ್ನೆ ಮತ್ತು ವಿಭಜಕಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಹೇಳಿ.",
+      "x-extractor": "survey",
+      "x-prefixes": ["ನನ್ನ ಸರ್ವೆ ಸಂಖ್ಯೆ", "ಸರ್ವೇ ಸಂಖ್ಯೆ", "ಸರ್ವೆ ಸಂಖ್ಯೆ", "my survey number is", "survey number is", "survey number", "survey no."]
+    },
+    "land_area": {
+      "title": "Land area",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1000000,
+      "multipleOf": 0.0001,
+      "x-question-kn": "ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ ಎಷ್ಟು? ಎಕರೆ ಅಥವಾ ಹೆಕ್ಟೇರ್ ಎಂದು ಹೇಳಬಹುದು.",
+      "x-extractor": "number",
+      "x-unit-field": "land_unit",
+      "x-prefixes": ["ನನ್ನ ಬಳಿ", "ನನ್ನ ಜಮೀನು", "ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ", "i have", "my land is", "the land area is", "land area is", "land area"],
+      "x-suffixes": ["ಜಮೀನು ಇದೆ", "ಜಮೀನು", "ವಿಸ್ತೀರ್ಣ", "ಇದೆ", "of land"]
+    },
+    "land_unit": {
+      "title": "Land unit",
+      "type": "string",
+      "enum": ["acres", "hectares"],
+      "x-question-kn": "ವಿಸ್ತೀರ್ಣದ ಅಳತೆ ಎಕರೆ ಅಥವಾ ಹೆಕ್ಟೇರ್ ಯಾವುದು?",
+      "x-extractor": "choice",
+      "x-prefixes": ["ಅಳತೆ", "the unit is", "land unit is", "land unit"],
+      "x-aliases": {
+        "acres": ["ಎಕರೆ", "ಎಕರೆಗಳು", "ಎಕರೆಗಳ", "acre", "acre(s)", "ac"],
+        "hectares": ["ಹೆಕ್ಟೇರ್", "ಹೆಕ್ಟೇರು", "ಹೆಕ್ಟೇರುಗಳು", "hectare", "hectare(s)", "ha"]
+      }
+    },
+    "crop_type": {
+      "title": "Crop type",
+      "type": "string",
+      "enum": ["Paddy", "Finger millet", "Maize", "Sugarcane", "Groundnut", "Cotton", "Wheat", "Sorghum", "Pearl millet", "Tomato", "Chickpea", "Pigeon pea", "Banana", "Sunflower", "Soybean"],
+      "x-question-kn": "ನೀವು ಯಾವ ಬೆಳೆ ಬೆಳೆಯುತ್ತೀರಿ?",
+      "x-extractor": "choice",
+      "x-prefixes": ["ನಾನು", "ನನ್ನ ಬೆಳೆ", "i grow", "my crop is", "crop is"],
+      "x-suffixes": ["ಬೆಳೆಯುತ್ತೇನೆ", "ಬೆಳೆದಿದ್ದೇನೆ", "ಬಿತ್ತುತ್ತೇನೆ", "ಬೆಳೆ"],
+      "x-aliases": {
+        "Paddy": ["ಭತ್ತ", "ಭತ್ತದ", "ಅಕ್ಕಿ", "rice", "paddy rice"],
+        "Finger millet": ["ರಾಗಿ", "ರಾಗಿಯನ್ನು", "ragi"],
+        "Maize": ["ಮೆಕ್ಕೆಜೋಳ", "ಮೆಕ್ಕೆ ಜೋಳ", "corn"],
+        "Sugarcane": ["ಕಬ್ಬು", "ಕಬ್ಬನ್ನು", "sugar cane"],
+        "Groundnut": ["ಕಡಲೆಕಾಯಿ", "ನೆಲಗಡಲೆ", "peanut", "peanuts", "groundnuts"],
+        "Cotton": ["ಹತ್ತಿ"],
+        "Wheat": ["ಗೋಧಿ"],
+        "Sorghum": ["ಜೋಳ", "ಜೋಳವನ್ನು", "jowar"],
+        "Pearl millet": ["ಸಜ್ಜೆ", "bajra"],
+        "Tomato": ["ಟೊಮೇಟೊ", "ಟೊಮ್ಯಾಟೊ", "tomatoes"],
+        "Chickpea": ["ಕಡಲೆ", "ಕಡಲೆ ಬೇಳೆ", "bengal gram"],
+        "Pigeon pea": ["ತೊಗರಿ", "tur", "red gram"],
+        "Banana": ["ಬಾಳೆ", "ಬಾಳೆಹಣ್ಣು", "bananas"],
+        "Sunflower": ["ಸೂರ್ಯಕಾಂತಿ"],
+        "Soybean": ["ಸೋಯಾಬೀನ್", "soy bean"]
+      }
+    },
+    "requested_loan_amount": {
+      "title": "Requested loan amount (INR)",
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "x-question-kn": "ನಿಮಗೆ ಎಷ್ಟು ರೂಪಾಯಿ ಸಾಲ ಬೇಕು?",
+      "x-extractor": "currency",
+      "x-prefixes": ["ನನಗೆ", "ನಾನು ಕೇಳುವ ಸಾಲ", "ಸಾಲದ ಮೊತ್ತ", "i need a loan of", "i want a loan of", "i am requesting", "the loan amount is", "loan amount is", "i need"],
+      "x-suffixes": ["ರೂಪಾಯಿ ಸಾಲ ಬೇಕು", "ಸಾಲ ಬೇಕು", "ಬೇಕು", "as a loan", "loan"]
+    },
+    "loan_purpose": {
+      "title": "Loan purpose",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 250,
+      "x-question-kn": "ನೀವು ಯಾವ ಉದ್ದೇಶಕ್ಕಾಗಿ ಸಾಲ ಪಡೆಯಲು ಬಯಸುತ್ತೀರಿ?",
+      "x-extractor": "text",
+      "x-prefixes": ["ಸಾಲದ ಉದ್ದೇಶ", "ನನಗೆ", "i need a loan to", "i want a loan to", "loan purpose is", "loan purpose", "to"],
+      "x-suffixes": ["ಸಾಲ ಬೇಕು", "ಹಣ ಬೇಕು", "ಬೇಕು"],
+      "x-aliases": {
+        "Buy seeds": ["ಬೀಜ ಖರೀದಿಸಲು", "ಬೀಜಗಳನ್ನು ಖರೀದಿಸಲು", "purchase seeds"],
+        "Buy fertilizer": ["ಗೊಬ್ಬರ ಖರೀದಿಸಲು", "purchase fertilizer"],
+        "Buy seeds and fertilizer": ["ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ ಖರೀದಿಸಲು", "purchase seeds and fertilizer"],
+        "Install drip irrigation": ["ಹನಿ ನೀರಾವರಿ ವ್ಯವಸ್ಥೆ ಅಳವಡಿಸಲು", "ಹನಿ ನೀರಾವರಿ ಅಳವಡಿಸಲು", "install a drip irrigation system"],
+        "Buy farm equipment": ["ಕೃಷಿ ಉಪಕರಣಗಳನ್ನು ಖರೀದಿಸಲು", "ಕೃಷಿ ಉಪಕರಣ ಖರೀದಿಸಲು", "purchase farm equipment"],
+        "Buy a tractor": ["ಟ್ರ್ಯಾಕ್ಟರ್ ಖರೀದಿಸಲು", "purchase a tractor"],
+        "Fence the field": ["ಹೊಲಕ್ಕೆ ಬೇಲಿ ಹಾಕಲು", "put a fence around the field"],
+        "Pay for farm labor": ["ಕೃಷಿ ಕೂಲಿ ಕೊಡಲು", "pay farm labor", "pay for farm labour"]
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{"id":"agri-01","form":"agricultural_loan","field":"applicant_name","kannada":"ನನ್ನ ಹೆಸರು ರಮೇಶ್","reference_english":"My name is Ramesh."}
+{"id":"agri-02","form":"agricultural_loan","field":"land_area","kannada":"ನನ್ನ ಬಳಿ ಎರಡು ಎಕರೆ ಜಮೀನು ಇದೆ","reference_english":"I have two acres of land."}
+{"id":"agri-03","form":"agricultural_loan","field":"land_area","kannada":"ಎರಡೂವರೆ ಎಕರೆ","reference_english":"Two and a half acres."}
+{"id":"agri-04","form":"agricultural_loan","field":"crop","kannada":"ನಾನು ಭತ್ತ ಬೆಳೆಯುತ್ತೇನೆ","reference_english":"I grow paddy."}
+{"id":"agri-05","form":"agricultural_loan","field":"loan_amount","kannada":"ನನಗೆ ಐವತ್ತು ಸಾವಿರ ರೂಪಾಯಿ ಸಾಲ ಬೇಕು","reference_english":"I need a loan of fifty thousand rupees."}
+{"id":"agri-06","form":"agricultural_loan","field":"crop","kannada":"ಈ ಬಾರಿ ನಾನು ರಾಗಿ ಬಿತ್ತುತ್ತೇನೆ","reference_english":"I will sow finger millet this time."}
+{"id":"agri-07","form":"agricultural_loan","field":"loan_purpose","kannada":"ಬೀಜ ಮತ್ತು ಗೊಬ್ಬರ ಖರೀದಿಸಲು ಸಾಲ ಬೇಕು","reference_english":"I need a loan to buy seeds and fertilizer."}
+{"id":"agri-08","form":"agricultural_loan","field":"irrigation","kannada":"ನಾನು ಬಾವಿಯ ನೀರನ್ನು ಬಳಸುತ್ತೇನೆ","reference_english":"I use water from a well."}
+{"id":"agri-09","form":"agricultural_loan","field":"land_tenure","kannada":"ಈ ಜಮೀನನ್ನು ನಾನು ಗುತ್ತಿಗೆಗೆ ಪಡೆದಿದ್ದೇನೆ","reference_english":"I have leased this land."}
+{"id":"agri-10","form":"agricultural_loan","field":"repayment","kannada":"ಕೊಯ್ಲಿನ ನಂತರ ಸಾಲ ಮರುಪಾವತಿ ಮಾಡುತ್ತೇನೆ","reference_english":"I will repay the loan after the harvest."}
+{"id":"agri-11","form":"agricultural_loan","field":"crop","kannada":"ನಾನು ಕಬ್ಬು ಬೆಳೆಯುತ್ತೇನೆ","reference_english":"I grow sugarcane."}
+{"id":"agri-12","form":"agricultural_loan","field":"land_area","kannada":"ನನ್ನ ಜಮೀನು ಮೂರು ಎಕರೆ ಇದೆ","reference_english":"My land is three acres."}
+{"id":"agri-13","form":"agricultural_loan","field":"irrigation","kannada":"ನನ್ನ ಹೊಲ ಮಳೆಯನ್ನೇ ಅವಲಂಬಿಸಿದೆ","reference_english":"My field depends on rain."}
+{"id":"agri-14","form":"agricultural_loan","field":"loan_purpose","kannada":"ಹನಿ ನೀರಾವರಿ ವ್ಯವಸ್ಥೆ ಅಳವಡಿಸಲು ಹಣ ಬೇಕು","reference_english":"I need money to install a drip irrigation system."}
+{"id":"agri-15","form":"agricultural_loan","field":"loan_amount","kannada":"ನಾನು ಇಪ್ಪತ್ತು ಸಾವಿರ ರೂಪಾಯಿ ಕೇಳುತ್ತಿದ್ದೇನೆ","reference_english":"I am asking for twenty thousand rupees."}
+{"id":"agri-16","form":"agricultural_loan","field":"equipment","kannada":"ನನ್ನ ಬಳಿ ಟ್ರ್ಯಾಕ್ಟರ್ ಇಲ್ಲ","reference_english":"I do not have a tractor."}
+{"id":"agri-17","form":"agricultural_loan","field":"irrigation","kannada":"ನಮ್ಮ ಹೊಲಕ್ಕೆ ಕಾಲುವೆಯಿಂದ ನೀರು ಬರುತ್ತದೆ","reference_english":"Our field gets water from a canal."}
+{"id":"agri-18","form":"agricultural_loan","field":"land_area","kannada":"ಈ ವರ್ಷ ನಾನು ಅರ್ಧ ಎಕರೆಯಲ್ಲಿ ತರಕಾರಿ ಬೆಳೆಯುತ್ತೇನೆ","reference_english":"This year I will grow vegetables on half an acre."}
+{"id":"agri-19","form":"agricultural_loan","field":"crop","kannada":"ಹಿಂದಿನ ಋತುವಿನಲ್ಲಿ ನಾನು ಮೆಕ್ಕೆಜೋಳ ಬೆಳೆದಿದ್ದೆ","reference_english":"I grew maize last season."}
+{"id":"agri-20","form":"agricultural_loan","field":"repayment","kannada":"ಆರು ತಿಂಗಳಲ್ಲಿ ಸಾಲ ತೀರಿಸುತ್ತೇನೆ","reference_english":"I will repay the loan in six months."}
+{"id":"agri-21","form":"agricultural_loan","field":"survey_reference","kannada":"ನನ್ನ ಕಾಲ್ಪನಿಕ ಸರ್ವೆ ಸಂಖ್ಯೆ 007/2","reference_english":"My fictional survey number is 007/2."}
+{"id":"agri-22","form":"agricultural_loan","field":"land_tenure","kannada":"ಇದು ನನ್ನ ಸ್ವಂತ ಜಮೀನು","reference_english":"This is my own land."}
+{"id":"agri-23","form":"agricultural_loan","field":"loan_purpose","kannada":"ಹೊಲಕ್ಕೆ ಬೇಲಿ ಹಾಕಲು ಸಾಲ ಬೇಕು","reference_english":"I need a loan to put a fence around the field."}
+{"id":"agri-24","form":"agricultural_loan","field":"land_area","kannada":"ನಾನು ೨.೫ ಎಕರೆಯಲ್ಲಿ ಭತ್ತ ಬೆಳೆಯುತ್ತೇನೆ","reference_english":"I grow paddy on 2.5 acres."}
+{"id":"agri-25","form":"agricultural_loan","field":"planting_month","kannada":"ನಾನು ಜೂನ್ ತಿಂಗಳಲ್ಲಿ ಬಿತ್ತನೆ ಮಾಡುತ್ತೇನೆ","reference_english":"I sow in June."}
+{"id":"bank-01","form":"bank","field":"applicant_name","kannada":"ನನ್ನ ಹೆಸರು ಶಾಂತಾ","reference_english":"My name is Shanta."}
+{"id":"bank-02","form":"bank","field":"account_type","kannada":"ನನಗೆ ಉಳಿತಾಯ ಖಾತೆ ಬೇಕು","reference_english":"I want a savings account."}
+{"id":"bank-03","form":"bank","field":"deposit_amount","kannada":"ನಾನು ಎರಡು ಸಾವಿರ ರೂಪಾಯಿ ಠೇವಣಿ ಇಡುತ್ತೇನೆ","reference_english":"I will deposit two thousand rupees."}
+{"id":"bank-04","form":"bank","field":"income_source","kannada":"ಕೃಷಿಯೇ ನನ್ನ ಮುಖ್ಯ ಆದಾಯದ ಮೂಲ","reference_english":"Agriculture is my main source of income."}
+{"id":"bank-05","form":"bank","field":"communication_language","kannada":"ನನಗೆ ಕನ್ನಡದಲ್ಲಿ ಮಾಹಿತಿ ಬೇಕು","reference_english":"I want information in Kannada."}
+{"id":"bank-06","form":"bank","field":"account_type","kannada":"ನಾವು ಜಂಟಿ ಖಾತೆ ತೆರೆಯಲು ಬಯಸುತ್ತೇವೆ","reference_english":"We want to open a joint account."}
+{"id":"bank-07","form":"bank","field":"account_purpose","kannada":"ಬೆಳೆ ಮಾರಾಟದ ಹಣವನ್ನು ಈ ಖಾತೆಗೆ ಜಮಾ ಮಾಡುತ್ತೇನೆ","reference_english":"I will deposit the money from crop sales into this account."}
+{"id":"bank-08","form":"bank","field":"nominee_relationship","kannada":"ನನ್ನ ಸಹೋದರಿ ನಾಮಿನಿ","reference_english":"My sister is the nominee."}
+{"id":"bank-09","form":"bank","field":"statement_preference","kannada":"ನನಗೆ ಮುದ್ರಿತ ಖಾತೆ ವಿವರ ಬೇಕು","reference_english":"I want a printed account statement."}
+{"id":"bank-10","form":"bank","field":"deposit_amount","kannada":"ಮೊದಲ ಠೇವಣಿ ಐನೂರು ರೂಪಾಯಿ","reference_english":"The first deposit is five hundred rupees."}
+{"id":"bank-11","form":"bank","field":"employment","kannada":"ನಾನು ಸ್ವಯಂ ಉದ್ಯೋಗಿ","reference_english":"I am self-employed."}
+{"id":"bank-12","form":"bank","field":"debit_card_preference","kannada":"ನನಗೆ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಬೇಡ","reference_english":"I do not want a debit card."}
+{"id":"ins-01","form":"insurance","field":"crop","kannada":"ನಾನು ನನ್ನ ಭತ್ತದ ಬೆಳೆಗೆ ವಿಮೆ ಮಾಡಿಸಬೇಕು","reference_english":"I want to insure my paddy crop."}
+{"id":"ins-02","form":"insurance","field":"loss_cause","kannada":"ಭಾರಿ ಮಳೆಯಿಂದ ಬೆಳೆ ಹಾನಿಯಾಗಿದೆ","reference_english":"Heavy rain damaged the crop."}
+{"id":"ins-03","form":"insurance","field":"affected_area","kannada":"ಒಂದು ಎಕರೆ ಬೆಳೆ ಹಾಳಾಗಿದೆ","reference_english":"One acre of crop was damaged."}
+{"id":"ins-04","form":"insurance","field":"season","kannada":"ಇದು ಮುಂಗಾರು ಬೆಳೆ","reference_english":"This is a monsoon-season crop."}
+{"id":"ins-05","form":"insurance","field":"loss_date","kannada":"ಹಾನಿ ಜುಲೈ ಹದಿನೈದರಂದು ಸಂಭವಿಸಿತು","reference_english":"The damage occurred on July fifteenth."}
+{"id":"ins-06","form":"insurance","field":"claim_amount","kannada":"ನಾನು ಹತ್ತು ಸಾವಿರ ರೂಪಾಯಿ ಪರಿಹಾರ ಕೇಳುತ್ತಿದ್ದೇನೆ","reference_english":"I am requesting ten thousand rupees in compensation."}
+{"id":"ins-07","form":"insurance","field":"crop","kannada":"ವಿಮೆಗೆ ನೋಂದಾಯಿಸಿದ ಬೆಳೆ ಕಡಲೆಕಾಯಿ","reference_english":"The crop registered for insurance is groundnut."}
+{"id":"ins-08","form":"insurance","field":"loss_cause","kannada":"ಬರದಿಂದ ನಮ್ಮ ಬೆಳೆ ಒಣಗಿದೆ","reference_english":"Our crop dried up because of the drought."}
+{"id":"ins-09","form":"insurance","field":"damage_extent","kannada":"ಸುಮಾರು ಅರ್ಧದಷ್ಟು ಬೆಳೆ ಹಾನಿಯಾಗಿದೆ","reference_english":"About half of the crop was damaged."}
+{"id":"ins-10","form":"insurance","field":"coverage_area","kannada":"ನಾನು ಮೂರು ಎಕರೆಗೆ ವಿಮೆ ಪಡೆಯಲು ಬಯಸುತ್ತೇನೆ","reference_english":"I want insurance coverage for three acres."}
+{"id":"ins-11","form":"insurance","field":"season","kannada":"ಈ ಬೆಳೆ ಹಿಂಗಾರು ಋತುವಿನದು","reference_english":"This crop is from the post-monsoon season."}
+{"id":"ins-12","form":"insurance","field":"incident_evidence","kannada":"ಹಾನಿಯಾದ ಹೊಲದ ಚಿತ್ರಗಳನ್ನು ತೆಗೆದಿದ್ದೇನೆ","reference_english":"I took photos of the damaged field."}
+{"id":"ins-13","form":"insurance","field":"loss_cause","kannada":"ಆಲಿಕಲ್ಲು ಮಳೆಯಿಂದ ಟೊಮೇಟೊ ಬೆಳೆ ಹಾಳಾಗಿದೆ","reference_english":"Hail damaged the tomato crop."}
