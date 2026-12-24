@@ -1,5 +1,32 @@
 # Project progress
 
+## 2026-12-24 · Phases 3–8, full-stack integration, Android app, API, dashboard, CI, and evaluation
+
+### Completed
+
+- **Android application (`apps/android/`)**: Built the full Jetpack Compose + Kotlin application supporting all three v1 schemas (`agricultural_loan`, `bank_account`, `agricultural_insurance`) with bilingual English/Kannada UI toggle, online/offline network indicator, microphone permission flow, Android on-device `SpeechRecognizer` (`kn-IN`) & `TextToSpeech` hooks, ICU Kannada→Latin transliteration, ML Kit Kannada→English adapter, explicitly labeled `[Simulated Speech Samples]` and typed fallbacks, Kannada read-back confirmation (`ನೀವು ಹೇಳಿದ್ದು ... ಇದು ಸರಿಯೇ?`), draft persistence across restarts, SQLCipher 4.9 + `AndroidKeyStore` AES-GCM key wrapping, `allowBackup="false"` + `data_extraction_rules.xml`, atomic snapshot+outbox confirmation, and WorkManager `Sync`/`Reconcile` workers with idempotency keys and receipt cleanup.
+- **Backend API & PostgreSQL (`services/api/`)**: Implemented FastAPI service with SQLAlchemy 2.0, Alembic migration (`0001_initial_schema`), RBAC auth (`submitter`, `reviewer`, `admin`) using PBKDF2-SHA256 + HMAC-SHA256 bearer tokens, `GET /health` & `GET /v1/health`, `GET /v1/forms`, `POST /v1/submissions` with PostgreSQL `ON CONFLICT DO NOTHING` transactional deduplication (`uq_submitter_submission_id`) and canonical SHA-256 conflict detection (`409`), masked reviewer views (`••••2A` on `survey_number`), review status updates (`POST /v1/submissions/{id}/review`), and audit event history without raw sensitive values.
+- **Admin Dashboard (`apps/admin/`)**: Built React 19 + TypeScript + Vite 6 + Tailwind CSS 4 reviewer portal connected directly to FastAPI, including sign-in, summary stats, search/template/status/flagged filtering, pagination, submission detail with masked identifiers and review flags, approval/correction/rejection workflow, print/PDF view, loading/error/empty states, and audit timeline.
+- **Evaluation, infrastructure, CI, and docs**: Added [ml/evaluate.py](../ml/evaluate.py), [infra/docker-compose.yml](../infra/docker-compose.yml), [services/api/Dockerfile](../services/api/Dockerfile), [apps/admin/Dockerfile](../apps/admin/Dockerfile), [.github/workflows/ci.yml](../.github/workflows/ci.yml), [docs/WALKTHROUGH.md](WALKTHROUGH.md), updated [README.md](../README.md), and captured actual screenshots in [docs/screenshots/](screenshots/).
+
+### Measured checks
+
+- **WSL AI suite (`HF_HUB_OFFLINE=1 JANAVANI_RUN_MMS=1`)**: `python -m pytest -q -rs tests` returned **232 passed, 5 skipped** (opt-in gated ASR/translation/Indic-TTS checks).
+- **WSL offline evaluation (`ml/evaluate.py --include-mms`)**:
+  - Kannada extraction fixture suite (95 cases): **66/66** valid exact matches (100%), **29/29** negative rejections; extraction latency p50 `0.056 ms`, p95 `0.688 ms`.
+  - Three complete form round trips (`agricultural_loan`, `bank_account`, `agricultural_insurance`): **all passed**.
+  - Synthetic audio guardrails (silence, clipping, broadband noise rejection): **all passed**.
+  - Offline MMS-TTS (`facebook/mms-tts-kan`, CPU): cold+first `4,591.593 ms`, warm runs `[1459.856, 1374.483, 1288.272]` ms (median `1,374.483 ms`), peak RSS `659,220 KiB`.
+- **Android JVM & emulator instrumentation (`janavani-api31`, Android 12 x86_64)**:
+  - `./gradlew :app:testDebugUnitTest :app:assembleDebug` passed **6/6** JVM unit tests (`FormsTest` 3, `SyncTest` 3) and built `app-debug.apk`.
+  - `./gradlew :app:connectedDebugAndroidTest` passed **9/9** instrumentation tests (`FormWorkflowUiTest` 3 covering all 3 schemas plus edit + restart draft recovery; `StorageAndSyncInstrumentationTest` 6 covering SQLCipher wrong passphrase/plain SQLite rejection, Keystore key-loss error, mid-transaction rollback, vault close persistence, backup exclusion, and WorkManager 503/401/409/200 receipt cleanup).
+- **FastAPI + PostgreSQL 17 (`services/api/`)**: `alembic upgrade head` and `pytest -v tests` passed **4/4** integration tests on PostgreSQL (including 10 concurrent identical idempotent uploads + 409 conflict replay, RBAC, masking, search/pagination, and audit safety).
+- **Admin Dashboard (`apps/admin/`)**: `npm.cmd test` passed **3/3** Vitest tests; `npm.cmd run build` produced `dist/`; Docker Compose (`postgres`, `api`, `admin`) started healthy and passed headless Chrome verification against live API data.
+
+### Remaining blockers and limitations
+
+- Gated Hugging Face AI4Bharat checkpoints (`ai4bharat/indic-conformer-600m-multilingual`, `ai4bharat/indictrans2-indic-en-dist-200M`) are not locally provisioned; real ASR WER, real translation accuracy, CTranslate2 FP32/INT8 comparisons, and physical 2 GB ARM64 phone memory/latency budgets remain unverified until gated access and target hardware are provided.
+
 ## 2026-12-24 · Phase 2, contracts
 
 Added bank account and agricultural insurance schemas alongside the loan schema, fictional payloads, field confirmation rules, direct address transliteration, date validation and read-back. The [contract guide](../packages/contracts/README.md) lists consumers. WSL Python 3.11.18, `python -m pytest -q tests/test_templates.py tests/test_forms.py tests/test_pipeline.py tests/test_tts.py` returned **185 passed** including three complete fixture round trips. Spoken quality remains unverified.
