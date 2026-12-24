@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${JANAVANI_DB_USER:-janavani}
+      POSTGRES_PASSWORD: ${JANAVANI_DB_PASSWORD:-janavani_dev_pass}
+      POSTGRES_DB: ${JANAVANI_DB_NAME:-janavani}
+    ports:
+      - "${JANAVANI_POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - janavani_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${JANAVANI_DB_USER:-janavani} -d ${JANAVANI_DB_NAME:-janavani}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: services/api/Dockerfile
+    environment:
+      JANAVANI_ENV: development
+      JANAVANI_DATABASE_URL: postgresql+psycopg://${JANAVANI_DB_USER:-janavani}:${JANAVANI_DB_PASSWORD:-janavani_dev_pass}@postgres:5432/${JANAVANI_DB_NAME:-janavani}
+      JANAVANI_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      JANAVANI_AUTH_SECRET: ${JANAVANI_AUTH_SECRET:-dev-only-change-before-deploy}
+      JANAVANI_SEED_DEMO_USERS: "true"
+    ports:
+      - "${JANAVANI_API_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  admin:
+    build:
+      context: ..
+      dockerfile: apps/admin/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:${JANAVANI_API_PORT:-8000}
+    ports:
+      - "${JANAVANI_ADMIN_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  janavani_pgdata:

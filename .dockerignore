@@ -1,0 +1,14 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+artifacts
+node_modules
+dist
+.gradle
+apps/android
+services/api/.venv
+apps/admin/node_modules
+apps/admin/dist
+ep-2.pdf
