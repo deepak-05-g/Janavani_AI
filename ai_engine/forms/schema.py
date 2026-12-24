@@ -1,6 +1,7 @@
 """Read the form contract and apply the validation keywords it supports."""
 
 import re
+from datetime import date
 from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Literal
@@ -21,7 +22,7 @@ class FieldRule(BaseModel):
     title: str = Field(min_length=1)
     type: DataType
     question_kn: str = Field(alias="x-question-kn", min_length=1)
-    extractor: Literal["name", "survey", "number", "currency", "choice", "text"] = Field(
+    extractor: Literal["name", "survey", "number", "currency", "choice", "text", "date", "address"] = Field(
         alias="x-extractor"
     )
     prefixes: tuple[str, ...] = Field(default=(), alias="x-prefixes")
@@ -67,6 +68,19 @@ class FieldRule(BaseModel):
         if self.type == "string":
             if not isinstance(value, str):
                 return "Enter a text value."
+            if not value.strip() or value != value.strip() or not value.isprintable():
+                return "Enter a nonempty value without surrounding whitespace."
+            if self.extractor == "date":
+                try:
+                    parsed = date.fromisoformat(value)
+                except ValueError:
+                    return "Enter a calendar date as YYYY-MM-DD."
+                if parsed > date.today():
+                    return "Enter a date that has already occurred."
+            if self.extractor == "address" and not re.fullmatch(r"[a-zA-Z0-9 ,./#'()-]+", value):
+                return "Use English address text and common address punctuation."
+            if self.extractor in {"address", "name", "text"} and not re.search("[A-Za-z]", value):
+                return "Include English letters."
             if self.min_length is not None and len(value) < self.min_length:
                 return f"Enter at least {self.min_length} characters."
             if self.max_length is not None and len(value) > self.max_length:

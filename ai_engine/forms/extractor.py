@@ -135,6 +135,14 @@ class FormEngine:
     def _read_values(self, field_id: str, text: str) -> dict[str, str | Decimal]:
         rule = self.template.properties[field_id]
         vocabulary = self._vocabularies[field_id]
+        if rule.extractor == "date":
+            parts = re.fullmatch(r"([0-9]{4})[-/ ]([0-9]{1,2})[-/ ]([0-9]{1,2})", ascii_digits(text))
+            if not parts:
+                raise ParseError("invalid", "Use year, month, day in that order.")
+            year, month, day = parts.groups()
+            return {field_id: f"{year}-{month.zfill(2)}-{day.zfill(2)}"}
+        if rule.extractor == "address":
+            return {field_id: _romanize(ascii_digits(text))}
         if rule.extractor == "name":
             if _LIST_PATTERN.search(text):
                 raise ParseError("ambiguous", "Enter only one name for this field.")
@@ -199,7 +207,7 @@ class FormEngine:
             return SourceResult(status="missing", detail="The answer is missing.")
         if _UNCERTAIN_PATTERN.search(text):
             return SourceResult(status="ambiguous", detail="Give one exact answer.")
-        if _NEGATED_PATTERN.search(text):
+        if _NEGATED_PATTERN.search(text) and rule.extractor != "address":
             return SourceResult(status="invalid", detail="State the value you want to enter.")
         try:
             candidates = self._read_values(field_id, text)

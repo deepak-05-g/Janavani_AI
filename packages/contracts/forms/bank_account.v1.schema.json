@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bank account application",
+  "type": "object",
+  "additionalProperties": false,
+  "x-template-id": "bank_account",
+  "x-version": 1,
+  "x-question-order": [
+    "applicant_name",
+    "date_of_birth",
+    "address",
+    "village",
+    "district",
+    "account_type"
+  ],
+  "required": [
+    "applicant_name",
+    "date_of_birth",
+    "address",
+    "village",
+    "district",
+    "account_type"
+  ],
+  "properties": {
+    "applicant_name": {
+      "title": "Applicant name",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "x-question-kn": "ಅರ್ಜಿದಾರರ ಪೂರ್ಣ ಹೆಸರು ಏನು?",
+      "x-extractor": "name",
+      "x-prefixes": [
+        "ನನ್ನ ಹೆಸರು",
+        "ಅರ್ಜಿದಾರರ ಹೆಸರು",
+        "my name is",
+        "applicant name is",
+        "applicant name",
+        "i am"
+      ]
+    },
+    "date_of_birth": {
+      "title": "Date of birth",
+      "type": "string",
+      "x-question-kn": "ನಿಮ್ಮ ಜನ್ಮ ದಿನಾಂಕ ಯಾವುದು? ವರ್ಷ, ತಿಂಗಳು, ದಿನ ಹೇಳಿ.",
+      "x-extractor": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "x-prefixes": [
+        "ಜನ್ಮ ದಿನಾಂಕ",
+        "date of birth"
+      ]
+    },
+    "address": {
+      "title": "Home address",
+      "type": "string",
+      "x-question-kn": "ಮನೆಯ ಸಂಖ್ಯೆ ಮತ್ತು ಬೀದಿಯ ಹೆಸರು ಏನು?",
+      "x-extractor": "address",
+      "minLength": 3,
+      "maxLength": 150,
+      "x-prefixes": [
+        "ನನ್ನ ವಿಳಾಸ",
+        "my address is"
+      ]
+    },
+    "village": {
+      "title": "Village",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "x-question-kn": "ನಿಮ್ಮ ಗ್ರಾಮದ ಹೆಸರು ಏನು?",
+      "x-extractor": "name",
+      "x-prefixes": [
+        "ನನ್ನ ಗ್ರಾಮದ ಹೆಸರು",
+        "ನನ್ನ ಗ್ರಾಮ",
+        "ನನ್ನ ಊರು",
+        "my village is",
+        "village is",
+        "village",
+        "i am from"
+      ],
+      "x-suffixes": [
+        "ಗ್ರಾಮ",
+        "ಊರು",
+        "village"
+      ]
+    },
+    "district": {
+      "title": "District",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "x-question-kn": "ನಿಮ್ಮ ಜಿಲ್ಲೆ ಯಾವುದು?",
+      "x-extractor": "name",
+      "x-prefixes": [
+        "ನನ್ನ ಜಿಲ್ಲೆ",
+        "ಜಿಲ್ಲೆ",
+        "my district is",
+        "district is",
+        "district"
+      ],
+      "x-suffixes": [
+        "ಜಿಲ್ಲೆ",
+        "district"
+      ],
+      "x-aliases": {
+        "Mysuru": [
+          "ಮೈಸೂರು",
+          "Mysore"
+        ],
+        "Belagavi": [
+          "ಬೆಳಗಾವಿ",
+          "Belgaum"
+        ],
+        "Mandya": [
+          "ಮಂಡ್ಯ"
+        ],
+        "Dharwad": [
+          "ಧಾರವಾಡ",
+          "Dharwar"
+        ],
+        "Tumakuru": [
+          "ತುಮಕೂರು",
+          "Tumkur"
+        ],
+        "Bengaluru Urban": [
+          "ಬೆಂಗಳೂರು ನಗರ",
+          "Bangalore Urban"
+        ],
+        "Bengaluru Rural": [
+          "ಬೆಂಗಳೂರು ಗ್ರಾಮಾಂತರ",
+          "Bangalore Rural"
+        ],
+        "Hassan": [
+          "ಹಾಸನ"
+        ],
+        "Shivamogga": [
+          "ಶಿವಮೊಗ್ಗ",
+          "Shimoga"
+        ]
+      }
+    },
+    "account_type": {
+      "title": "Account type",
+      "type": "string",
+      "x-question-kn": "ಯಾವ ರೀತಿಯ ಖಾತೆ ಬೇಕು?",
+      "x-extractor": "choice",
+      "enum": [
+        "Savings",
+        "Current"
+      ],
+      "x-aliases": {
+        "Savings": [
+          "ಉಳಿತಾಯ",
+          "ಉಳಿತಾಯ ಖಾತೆ"
+        ],
+        "Current": [
+          "ಚಾಲ್ತಿ",
+          "ಚಾಲ್ತಿ ಖಾತೆ"
+        ]
+      }
+    }
+  }
+}

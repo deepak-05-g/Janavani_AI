@@ -184,6 +184,15 @@ def format_kannada_confirmation(field_id: str, values: FieldValues) -> str:
         return f"ನಿಮ್ಮ ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ {area}{unit_text}. ಇದು ಸರಿಯೇ?"
     if field_id == "age":
         return f"ನಿಮ್ಮ ವಯಸ್ಸು {number_to_kannada(values[field_id])} ವರ್ಷ. ಇದು ಸರಿಯೇ?"
+    if field_id == "insured_amount":
+        return f"ವಿಮಾ ಮೊತ್ತ {number_to_kannada(values[field_id])} ರೂಪಾಯಿ. ಇದು ಸರಿಯೇ?"
+    if field_id in {"date_of_birth", "sowing_date"}:
+        year, month, day = str(values[field_id]).split("-")
+        return (f"ವರ್ಷ {number_to_kannada(int(year))} ತಿಂಗಳು {number_to_kannada(int(month))} "
+                f"ದಿನ {number_to_kannada(int(day))}. ಇದು ಸರಿಯೇ?")
+    if field_id == "address":
+        address = "".join(f" {_DIGIT_WORDS[c]} " if c in _DIGIT_WORDS else c for c in str(values[field_id]))
+        return f"ವಿಳಾಸ {address}. ಇದು ಸರಿಯೇ?"
     if field_id == "requested_loan_amount":
         return f"ಸಾಲದ ಮೊತ್ತ {number_to_kannada(values[field_id])} ರೂಪಾಯಿ. ಇದು ಸರಿಯೇ?"
     if field_id == "survey_number":
@@ -200,9 +209,14 @@ def format_kannada_confirmation(field_id: str, values: FieldValues) -> str:
         "land_unit": "ವಿಸ್ತೀರ್ಣದ ಅಳತೆ",
         "crop_type": "ಬೆಳೆ",
         "loan_purpose": "ಸಾಲದ ಉದ್ದೇಶ",
+        "season": "ಬೆಳೆಯ ಋತು",
+        "account_type": "ಖಾತೆಯ ವಿಧ",
     }
     value = str(values[field_id])
-    return f"{labels.get(field_id, field_id)} {_KAN_VALUE.get(value, value)}. ಇದು ಸರಿಯೇ?"
+    choices = {"Savings": "ಉಳಿತಾಯ", "Current": "ಚಾಲ್ತಿ", "Kharif": "ಮುಂಗಾರು",
+               "Rabi": "ಹಿಂಗಾರು", "Summer": "ಬೇಸಿಗೆ"}
+    spoken = choices.get(value, _KAN_VALUE.get(value, value))
+    return f"{labels.get(field_id, field_id)} {spoken}. ಇದು ಸರಿಯೇ?"
 
 
 def _local_model_dir() -> Path:

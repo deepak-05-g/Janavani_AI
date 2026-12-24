@@ -1,0 +1,95 @@
+[
+  {
+    "submission_id": "00000000-0000-4000-8000-000000000001",
+    "template_id": "agricultural_loan",
+    "template_version": 1,
+    "fields": {
+      "applicant_name": "Nila Demo",
+      "village": "Samplepura",
+      "district": "Mandya",
+      "age": 34,
+      "land_area": 2.5,
+      "land_unit": "acres",
+      "survey_number": "007/02A",
+      "crop_type": "Paddy",
+      "requested_loan_amount": 25000,
+      "loan_purpose": "Buy seeds"
+    },
+    "confirmed_fields": [
+      "applicant_name",
+      "village",
+      "district",
+      "age",
+      "land_area",
+      "land_unit",
+      "survey_number",
+      "crop_type",
+      "requested_loan_amount",
+      "loan_purpose"
+    ],
+    "review_flags": [
+      "applicant_name"
+    ],
+    "final_confirmed": true
+  },
+  {
+    "submission_id": "00000000-0000-4000-8000-000000000002",
+    "template_id": "bank_account",
+    "template_version": 1,
+    "fields": {
+      "applicant_name": "Nila Demo",
+      "village": "Samplepura",
+      "district": "Mandya",
+      "date_of_birth": "1992-04-19",
+      "address": "07 Demo Lane",
+      "account_type": "Savings"
+    },
+    "confirmed_fields": [
+      "applicant_name",
+      "village",
+      "district",
+      "date_of_birth",
+      "address",
+      "account_type"
+    ],
+    "review_flags": [
+      "applicant_name"
+    ],
+    "final_confirmed": true
+  },
+  {
+    "submission_id": "00000000-0000-4000-8000-000000000003",
+    "template_id": "agricultural_insurance",
+    "template_version": 1,
+    "fields": {
+      "applicant_name": "Nila Demo",
+      "village": "Samplepura",
+      "district": "Mandya",
+      "age": 34,
+      "land_area": 2.5,
+      "land_unit": "acres",
+      "survey_number": "007/02A",
+      "crop_type": "Paddy",
+      "season": "Kharif",
+      "sowing_date": "2026-06-15",
+      "insured_amount": 30000
+    },
+    "confirmed_fields": [
+      "applicant_name",
+      "village",
+      "district",
+      "age",
+      "land_area",
+      "land_unit",
+      "survey_number",
+      "crop_type",
+      "season",
+      "sowing_date",
+      "insured_amount"
+    ],
+    "review_flags": [
+      "applicant_name"
+    ],
+    "final_confirmed": true
+  }
+]

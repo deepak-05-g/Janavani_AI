@@ -1,5 +1,9 @@
 # Project progress
 
+## 2026-12-24 · Phase 2, contracts
+
+Added bank account and agricultural insurance schemas alongside the loan schema, fictional payloads, field confirmation rules, direct address transliteration, date validation and read-back. The [contract guide](../packages/contracts/README.md) lists consumers. WSL Python 3.11.18, `python -m pytest -q tests/test_templates.py tests/test_forms.py tests/test_pipeline.py tests/test_tts.py` returned **185 passed** including three complete fixture round trips. Spoken quality remains unverified.
+
 ## 2026-12-24 · Phase 1, desktop
 
 Connected real MMS synthesis to the interactive CLI, with uncached temporary read-backs. Structured interactive answers bypass neural translation. Added clipping and stationary broadband noise rejection with synthetic signal tests.
