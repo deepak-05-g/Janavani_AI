@@ -298,30 +298,33 @@ def list_submissions(
     )
 
 
+def _resolve_submission(db: Session, target_id: uuid.UUID) -> Submission:
+    query = select(Submission).options(joinedload(Submission.submitter), joinedload(Submission.reviewer))
+    row = db.scalar(query.where(Submission.id == target_id))
+    if row is not None:
+        return row
+    # Client UUIDs are unique per submitter. Keep legacy lookups only when unambiguous.
+    matches = db.scalars(query.where(Submission.submission_id == target_id).limit(2)).all()
+    if not matches:
+        raise HTTPException(status_code=404, detail="Submission not found.")
+    if len(matches) != 1:
+        raise HTTPException(status_code=409, detail="Multiple records match. Use record_id.")
+    return matches[0]
+
+
 @router.get("/submissions/{target_id}", response_model=SubmissionDetailOut)
 def get_submission_detail(
     target_id: uuid.UUID,
     _user: User = Depends(require_roles("reviewer", "admin")),
     db: Session = Depends(get_db),
 ) -> SubmissionDetailOut:
-    row = db.scalar(
-        select(Submission)
-        .options(joinedload(Submission.submitter), joinedload(Submission.reviewer))
-        .where(or_(Submission.id == target_id, Submission.submission_id == target_id))
-    )
-    if row is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found.")
+    row = _resolve_submission(db, target_id)
 
     events = list(
         db.scalars(
             select(AuditEvent)
             .options(joinedload(AuditEvent.actor))
-            .where(
-                or_(
-                    AuditEvent.submission_record_id == row.id,
-                    AuditEvent.submission_uuid == row.submission_id,
-                )
-            )
+            .where(AuditEvent.submission_record_id == row.id)
             .order_by(desc(AuditEvent.created_at))
         ).unique()
     )
@@ -342,13 +345,7 @@ def review_submission(
     user: User = Depends(require_roles("reviewer", "admin")),
     db: Session = Depends(get_db),
 ) -> SubmissionDetailOut:
-    row = db.scalar(
-        select(Submission)
-        .options(joinedload(Submission.submitter), joinedload(Submission.reviewer))
-        .where(or_(Submission.id == target_id, Submission.submission_id == target_id))
-    )
-    if row is None:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Submission not found.")
+    row = _resolve_submission(db, target_id)
 
     notes = payload.notes.strip() if payload.notes and payload.notes.strip() else None
     row.review_status = payload.decision

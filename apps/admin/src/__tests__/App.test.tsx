@@ -123,7 +123,7 @@ describe("Admin Dashboard", () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.type(screen.getByLabelText("Password"), "demo-reviewer-pass");
+    await user.type(screen.getByLabelText("Password"), crypto.randomUUID());
     await user.click(screen.getByRole("button", { name: /Sign In/i }));
 
     await waitFor(() => {

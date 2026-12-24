@@ -32,10 +32,10 @@ class Settings(BaseSettings):
     auth_secret: str = ""
     token_ttl_seconds: int = 43_200
     contracts_dir: Path = Field(default_factory=_default_contracts_dir)
-    seed_demo_users: bool = True
-    demo_submitter_password: str = "demo-submitter-pass"
-    demo_reviewer_password: str = "demo-reviewer-pass"
-    demo_admin_password: str = "demo-admin-pass"
+    seed_demo_users: bool = False
+    demo_submitter_password: str = ""
+    demo_reviewer_password: str = ""
+    demo_admin_password: str = ""
 
     def resolved_secret(self) -> str:
         if self.auth_secret.strip():

@@ -49,14 +49,12 @@ flowchart LR
 ### 1. Run Backend + PostgreSQL + Admin Dashboard (Docker Compose)
 
 ```powershell
-docker compose -f infra/docker-compose.yml up -d --build
+python infra/local.py up
 ```
 
 - **FastAPI & OpenAPI Docs**: http://localhost:8000/docs
 - **Reviewer Dashboard**: http://localhost:5173
-- **Development Demo Credentials** (seeded only when `JANAVANI_ENV=development` and `JANAVANI_SEED_DEMO_USERS=true`):
-  - Submitter: `submitter@janavani.demo` / `demo-submitter-pass`
-  - Reviewer: `reviewer@janavani.demo` / `demo-reviewer-pass`
+- Use the generated `JANAVANI_DEMO_SUBMITTER_PASSWORD` and `JANAVANI_DEMO_REVIEWER_PASSWORD` in ignored `infra/.env` for `submitter@janavani.demo` and `reviewer@janavani.demo`. Keep the file local.
 
 ### 2. Desktop AI Engine (Ubuntu WSL 2)
 

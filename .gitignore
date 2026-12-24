@@ -73,4 +73,17 @@ checkpoints/
 *.onnx.data
 *.ort
 *.nemo
+*.wav
+*.flac
+*.m4a
+*.mp3
+*.webm
+*.ogg
+*.bin
+*.gguf
+*.ptl
+*.ckpt.index
+*.h5
+*.pkl
+*.safetensors.index.json
 *.tflite

@@ -19,13 +19,10 @@ async def lifespan(_app: FastAPI):
     settings = get_settings()
     if settings.database_url:
         engine = get_engine()
-        if settings.seed_demo_users and settings.env.lower() != "production":
+        settings.resolved_secret()
+        if settings.seed_demo_users:
             with Session(engine) as db:
-                try:
-                    ensure_demo_users(db, settings)
-                except Exception:
-                    # Tables may not be migrated yet before Alembic runs.
-                    db.rollback()
+                ensure_demo_users(db, settings)
     yield
 
 
@@ -60,7 +57,7 @@ def create_app() -> FastAPI:
     async def validation_exception_handler(_request: Request, exc: RequestValidationError) -> JSONResponse:
         return JSONResponse(
             status_code=422,
-            content={"error": "validation_error", "status_code": 422, "detail": exc.errors()},
+            content={"error": "validation_error", "status_code": 422, "detail": "Invalid request. Check the required fields and data types."},
         )
 
     app.include_router(health.router)

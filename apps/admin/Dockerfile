@@ -1,7 +1,7 @@
 FROM node:22-alpine AS builder
 WORKDIR /app
 COPY apps/admin/package.json apps/admin/package-lock.json* ./
-RUN npm install
+RUN npm ci
 COPY apps/admin ./
 ARG VITE_API_BASE_URL=http://localhost:8000
 ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}

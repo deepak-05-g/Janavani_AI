@@ -1,12 +1,13 @@
+name: janavani-local
 services:
   postgres:
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: ${JANAVANI_DB_USER:-janavani}
-      POSTGRES_PASSWORD: ${JANAVANI_DB_PASSWORD:-janavani_dev_pass}
+      POSTGRES_PASSWORD: ${JANAVANI_DB_PASSWORD:?Run python infra/local.py init}
       POSTGRES_DB: ${JANAVANI_DB_NAME:-janavani}
     ports:
-      - "${JANAVANI_POSTGRES_PORT:-5434}:5432"
+      - "127.0.0.1:${JANAVANI_POSTGRES_PORT:-5434}:5432"
     volumes:
       - janavani_pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -21,12 +22,15 @@ services:
       dockerfile: services/api/Dockerfile
     environment:
       JANAVANI_ENV: development
-      JANAVANI_DATABASE_URL: postgresql+psycopg://${JANAVANI_DB_USER:-janavani}:${JANAVANI_DB_PASSWORD:-janavani_dev_pass}@postgres:5432/${JANAVANI_DB_NAME:-janavani}
-      JANAVANI_CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
-      JANAVANI_AUTH_SECRET: ${JANAVANI_AUTH_SECRET:-dev-only-change-before-deploy}
+      JANAVANI_DATABASE_URL: postgresql+psycopg://${JANAVANI_DB_USER:-janavani}:${JANAVANI_DB_PASSWORD:?Run python infra/local.py init}@postgres:5432/${JANAVANI_DB_NAME:-janavani}
+      JANAVANI_CORS_ORIGINS: http://localhost:${JANAVANI_ADMIN_PORT:-5173},http://127.0.0.1:${JANAVANI_ADMIN_PORT:-5173}
+      JANAVANI_AUTH_SECRET: ${JANAVANI_AUTH_SECRET:?Run python infra/local.py init}
       JANAVANI_SEED_DEMO_USERS: "true"
+      JANAVANI_DEMO_SUBMITTER_PASSWORD: ${JANAVANI_DEMO_SUBMITTER_PASSWORD:?Run python infra/local.py init}
+      JANAVANI_DEMO_REVIEWER_PASSWORD: ${JANAVANI_DEMO_REVIEWER_PASSWORD:?Run python infra/local.py init}
+      JANAVANI_DEMO_ADMIN_PASSWORD: ${JANAVANI_DEMO_ADMIN_PASSWORD:?Run python infra/local.py init}
     ports:
-      - "${JANAVANI_API_PORT:-8000}:8000"
+      - "127.0.0.1:${JANAVANI_API_PORT:-8000}:8000"
     depends_on:
       postgres:
         condition: service_healthy
@@ -43,7 +47,7 @@ services:
       args:
         VITE_API_BASE_URL: http://localhost:${JANAVANI_API_PORT:-8000}
     ports:
-      - "${JANAVANI_ADMIN_PORT:-5173}:80"
+      - "127.0.0.1:${JANAVANI_ADMIN_PORT:-5173}:80"
     depends_on:
       api:
         condition: service_healthy

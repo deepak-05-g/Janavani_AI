@@ -3,6 +3,7 @@
 from concurrent.futures import ThreadPoolExecutor
 import json
 import os
+import secrets
 from pathlib import Path
 import uuid
 
@@ -10,7 +11,9 @@ from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 import pytest
-from sqlalchemy import func, select, text
+from sqlalchemy import create_engine, func, select
+from sqlalchemy.engine import make_url
+from sqlalchemy.schema import CreateSchema, DropSchema
 
 from app.config import get_settings
 from app.db import get_engine, reset_db_cache
@@ -24,9 +27,35 @@ API_DIR = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture(scope="module")
-def api_env():
+def isolated_database():
     if not os.environ.get("JANAVANI_DATABASE_URL"):
         pytest.skip("Set JANAVANI_DATABASE_URL to run PostgreSQL API integration tests.")
+    url = make_url(os.environ["JANAVANI_DATABASE_URL"])
+    assert url.get_backend_name() == "postgresql"
+    schema = "janavani_test_" + uuid.uuid4().hex
+    admin = create_engine(url)
+    with admin.begin() as conn:
+        conn.execute(CreateSchema(schema))
+    try:
+        with pytest.MonkeyPatch.context() as env:
+            isolated = url.update_query_dict({"options": "-csearch_path=" + schema})
+            env.setenv("JANAVANI_DATABASE_URL", isolated.render_as_string(hide_password=False))
+            env.setenv("JANAVANI_ENV", "test")
+            env.setenv("JANAVANI_SEED_DEMO_USERS", "true")
+            env.setenv("JANAVANI_AUTH_SECRET", secrets.token_hex(32))
+            for role in ("REVIEWER", "SUBMITTER", "ADMIN"):
+                env.setenv(f"JANAVANI_DEMO_{role}_PASSWORD", secrets.token_hex(24))
+            yield
+    finally:
+        reset_db_cache()
+        get_settings.cache_clear()
+        with admin.begin() as conn:
+            conn.execute(DropSchema(schema, cascade=True))
+        admin.dispose()
+
+
+@pytest.fixture(scope="module")
+def api_env(isolated_database):
     get_settings.cache_clear()
     reset_db_cache()
 
@@ -35,9 +64,6 @@ def api_env():
     command.upgrade(alembic_cfg, "head")
 
     engine = get_engine()
-    with engine.begin() as conn:
-        conn.execute(text("TRUNCATE TABLE audit_events, submissions, users RESTART IDENTITY CASCADE"))
-
     from sqlalchemy.orm import Session
 
     settings = get_settings()
@@ -226,3 +252,44 @@ def test_all_three_categories_listing_masking_review_and_audit(api_env: TestClie
         headers={"Authorization": f"Bearer {reviewer_token}tampered"},
     )
     assert tampered.status_code == 401
+
+
+def test_validation_does_not_echo_secrets_or_accept_implicit_confirmation(api_env):
+    secret = secrets.token_hex(16)
+    invalid = api_env.post("/v1/auth/login", json={"password": secret})
+    assert invalid.status_code == 422 and secret not in invalid.text
+    settings = get_settings()
+    token = _login(api_env, "submitter@janavani.demo", settings.demo_submitter_password)
+    sample = dict(FIXTURES[0], submission_id=str(uuid.uuid4()))
+    headers = {"Idempotency-Key": sample["submission_id"], "Authorization": f"Bearer {token}"}
+    for change in ({"final_confirmed": False}, {"final_confirmed": "yes"},
+                   {"confirmed_fields": []}, {"review_flags": ["unknown"]},
+                   {"fields": dict(sample["fields"], survey_number=secret)},
+                   {"fields": dict(sample["fields"], land_area=0.00001)}):
+        result = api_env.post("/v1/submissions", headers=headers, json=sample | change)
+        assert result.status_code == 422 and secret not in result.text
+    sample["fields"] = dict(sample["fields"], land_area=0.3)
+    assert api_env.post("/v1/submissions", headers=headers, json=sample).status_code == 201
+
+
+def test_lost_ack_and_two_submitters_sharing_client_uuid(api_env):
+    settings = get_settings()
+    sample = dict(FIXTURES[1], submission_id=str(uuid.uuid4()))
+    key = sample["submission_id"]
+    for name, password in [("submitter", settings.demo_submitter_password),
+                           ("admin", settings.demo_admin_password)]:
+        token = _login(api_env, name + "@janavani.demo", password)
+        headers = {"Authorization": "Bearer " + token, "Idempotency-Key": key}
+        # The client discards the first acknowledgement and sends exactly the original request.
+        assert api_env.post("/v1/submissions", headers=headers, json=sample).status_code == 201
+        retry = api_env.post("/v1/submissions", headers=headers, json=sample)
+        assert retry.status_code == 200 and retry.json()["idempotent_replay"]
+    reviewer = _login(api_env, "reviewer@janavani.demo", settings.demo_reviewer_password)
+    headers = {"Authorization": "Bearer " + reviewer}
+    assert api_env.get("/v1/submissions/" + key, headers=headers).status_code == 409
+    rows = api_env.get("/v1/submissions", params={"search": key}, headers=headers).json()["items"]
+    assert len(rows) == 2
+    for row in rows:
+        detail = api_env.get("/v1/submissions/" + row["record_id"], headers=headers).json()
+        assert detail["submitter_username"] == row["submitter_username"]
+        assert {event["actor_username"] for event in detail["audit_events"]} == {row["submitter_username"]}

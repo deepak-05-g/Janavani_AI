@@ -20,7 +20,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> LoginResponse
         db.add(
             AuditEvent(
                 event_type="auth.login_failed",
-                detail=f"Failed login attempt for username '{username}'.",
+                detail="Sign-in failed.",
             )
         )
         db.commit()
@@ -31,7 +31,7 @@ def login(payload: LoginRequest, db: Session = Depends(get_db)) -> LoginResponse
         AuditEvent(
             event_type="auth.login_success",
             actor_id=user.id,
-            detail=f"Authenticated user '{user.username}' ({user.role}).",
+            detail="Sign-in succeeded.",
         )
     )
     db.commit()

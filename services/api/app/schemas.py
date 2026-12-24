@@ -33,11 +33,11 @@ class SubmissionCreateRequest(BaseModel):
 
     submission_id: uuid.UUID
     template_id: str = Field(min_length=1, max_length=80)
-    template_version: int = Field(ge=1)
+    template_version: int = Field(ge=1, strict=True)
     fields: dict[str, Any]
     confirmed_fields: list[str]
     review_flags: list[str] = Field(default_factory=list)
-    final_confirmed: bool
+    final_confirmed: bool = Field(strict=True)
 
 
 class SubmissionReceiptResponse(BaseModel):

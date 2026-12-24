@@ -35,14 +35,14 @@ Run the interactive CLI walkthrough (use `--simulate` when gated ASR/translation
 Start the full stack:
 
 ```powershell
-docker compose -f infra/docker-compose.yml up -d --build
+python infra/local.py up
 ```
 
 - **OpenAPI Docs**: `http://localhost:8000/docs`
 - **Admin Reviewer Dashboard**: `http://localhost:5173`
-- **Development demo accounts** (seeded only when `JANAVANI_ENV != production` and `JANAVANI_SEED_DEMO_USERS=true`):
-  - Submitter (Android sync): `submitter@janavani.demo` / password from `JANAVANI_DEMO_SUBMITTER_PASSWORD` (`demo-submitter-pass` in local dev Compose)
-  - Reviewer (Admin Dashboard): `reviewer@janavani.demo` / password from `JANAVANI_DEMO_REVIEWER_PASSWORD` (`demo-reviewer-pass` in local dev Compose)
+- **Development demo accounts** (seeded only when `JANAVANI_ENV=development` and `JANAVANI_SEED_DEMO_USERS=true`):
+  - Submitter (Android sync): `submitter@janavani.demo` / password from `JANAVANI_DEMO_SUBMITTER_PASSWORD` in ignored `infra/.env`
+  - Reviewer (Admin Dashboard): `reviewer@janavani.demo` / password from `JANAVANI_DEMO_REVIEWER_PASSWORD` in ignored `infra/.env`
 
 ## 4. Android App Walkthrough
 

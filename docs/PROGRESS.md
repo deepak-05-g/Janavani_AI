@@ -1,5 +1,16 @@
 # Project progress
 
+## 2026-12-24 · Integration follow-up
+
+The checkout resumed at published `bb3e87a`. GitHub Actions run 51623326391 failed on missing CPU audio dependencies and an obsolete Android SDK package. Installed dependencies are now explicit in CI. Demo credentials that had been published as defaults have been retired. The loopback Compose stack uses fresh local settings and a separate volume to preserve prior data. Tests now isolate each PostgreSQL run in its own schema instead of truncating configured tables. Reviewer details use the server record UUID and separate audit events even when two submitters use the same submission UUID.
+
+| Check | Result |
+| --- | --- |
+| Ubuntu WSL 2, Python 3.11.18, `HF_HUB_OFFLINE=1 JANAVANI_RUN_MMS=1 python -m pytest -q -rs tests` | 232 passed, 5 gated/optional skips. |
+| `HF_HUB_OFFLINE=1 python ml/evaluate.py --include-mms` | 66/66 valid fixture matches, 29/29 invalid rejections, three template round trips, synthetic noise/silence/clipping rejected. On i5-13500HX with the pinned MMS model below, same 2.5-acre prompt, 7,012.198 ms cold, 1,807.826 ms median of three warm calls, process peak 677,636 KiB. No human listening score. |
+| Windows, Docker Desktop, PostgreSQL 17, Python 3.13, `python infra/local.py up`, `python infra/local.py examples` twice and `python infra/local.py test` | Healthy stack. Three accepted and three replays. Six API tests passed including concurrent idempotency, discarded acknowledgment, separate submitters, decimal increments, redacted errors and strict final confirmation. Starlette warned about future deprecation of httpx for TestClient. |
+| Windows Node 22.18, `npm.cmd test`, `npm.cmd run build`, `npm.cmd audit --omit=dev` in apps/admin | Three component tests passed using mocked API responses, production build passed, npm reported zero production dependency vulnerabilities. |
+
 ## 2026-12-24 · Phases 3–8, full-stack integration, Android app, API, dashboard, CI, and evaluation
 
 ### Completed

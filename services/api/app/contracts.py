@@ -2,6 +2,9 @@
 
 import hashlib
 import json
+import math
+import re
+from decimal import Decimal
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
@@ -55,18 +58,28 @@ def validate_submission_contract(
     if not final_confirmed:
         raise ContractValidationError("final_confirmed must be true before queueing or uploading.")
 
-    validator = Draft202012Validator(schema)
-    errors = sorted(validator.iter_errors(fields), key=lambda err: list(err.path))
+    # Check decimal increments without binary float rounding (e.g. 0.3 acres).
+    checked = dict(fields)
+    rules = dict(schema["properties"])
+    for key, rule in rules.items():
+        value = fields.get(key)
+        if isinstance(value, float) and not math.isfinite(value):
+            raise ContractValidationError(f"{key}: enter a finite number.")
+        if "multipleOf" in rule and type(value) in (int, float):
+            checked[key] = Decimal(str(value))
+            rules[key] = {**rule, "multipleOf": Decimal(str(rule["multipleOf"]))}
+    validator = Draft202012Validator({**schema, "properties": rules})
+    errors = sorted(validator.iter_errors(checked), key=lambda err: list(err.path))
     if errors:
         first = errors[0]
         location = ".".join(str(p) for p in first.path) or "fields"
-        raise ContractValidationError(f"{location}: {first.message}")
+        raise ContractValidationError(f"{location}: failed {first.validator} validation.")
 
     properties: dict[str, dict[str, Any]] = schema["properties"]
     for field_id, rule in properties.items():
         val = fields.get(field_id)
         if rule.get("type") == "string":
-            if not isinstance(val, str) or not val.strip() or val != val.strip():
+            if not isinstance(val, str) or not val.strip() or val != val.strip() or not val.isprintable():
                 raise ContractValidationError(f"{field_id}: must be a trimmed non-empty string.")
             extractor = rule.get("x-extractor")
             if extractor == "date":
@@ -78,9 +91,9 @@ def validate_submission_contract(
                     raise ContractValidationError(f"{field_id}: date cannot be in the future.")
             if extractor in {"name", "address", "text"} and not any("a" <= c.lower() <= "z" for c in val):
                 raise ContractValidationError(f"{field_id}: must contain English letters.")
+            if extractor == "name" and not re.fullmatch(r"[A-Za-z]+(?:[-'’][A-Za-z]+)*\.?(?: [A-Za-z]+(?:[-'’][A-Za-z]+)*\.?)*", val):
+                raise ContractValidationError(f"{field_id}: check name spelling and punctuation.")
             if extractor == "address":
-                import re
-
                 if not re.fullmatch(r"[a-zA-Z0-9 ,./#'()-]+", val):
                     raise ContractValidationError(f"{field_id}: contains unsupported address characters.")
         elif rule.get("type") == "integer" and isinstance(val, bool):

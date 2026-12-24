@@ -1,4 +1,14 @@
 .git
+**/.env
+**/.env.*
+**/secrets
+**/.pytest_cache
+**/__pycache__
+**/node_modules
+**/*.keystore
+**/*.tsbuildinfo
+**/*.wav
+**/*.log
 .venv
 venv
 __pycache__

@@ -222,7 +222,7 @@ export function App() {
     setReviewBusy(true);
     setReviewMessage(null);
     try {
-      const updated = await api.reviewSubmission(token, detail.submission_id, decision, reviewNotes);
+      const updated = await api.reviewSubmission(token, detail.record_id, decision, reviewNotes);
       setDetail(updated);
       setReviewMessage(`Submission marked as ${decision.replace("_", " ")}.`);
       void fetchSubmissions();
@@ -537,7 +537,7 @@ export function App() {
                             {submissions.map((item) => (
                               <tr
                                 key={item.record_id}
-                                className={selectedId === item.submission_id ? "bg-emerald-50/50" : "hover:bg-slate-50"}
+                                className={selectedId === item.record_id ? "bg-emerald-50/50" : "hover:bg-slate-50"}
                               >
                                 <td className="px-4 py-3">
                                   <div className="font-medium text-slate-900">{item.applicant_name || "—"}</div>
@@ -573,7 +573,7 @@ export function App() {
                                 <td className="px-4 py-3 text-right">
                                   <button
                                     type="button"
-                                    onClick={() => void openDetail(item.submission_id)}
+                                    onClick={() => void openDetail(item.record_id)}
                                     className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-100"
                                   >
                                     <Eye className="h-3.5 w-3.5" />
