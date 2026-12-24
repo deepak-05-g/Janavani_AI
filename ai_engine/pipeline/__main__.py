@@ -149,11 +149,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     assist_cmd.add_argument(
         "--tts-backend",
-        choices=("indic-tts", "espeak-ng"),
-        default="indic-tts",
+        choices=("indic-tts", "espeak-ng", "mms"),
+        default="mms",
         help="Local Kannada TTS backend; no cloud fallback is used.",
     )
-    assist_cmd.add_argument("--tts-model-dir", type=Path, help="Local Indic-TTS Kannada checkpoint directory.")
+    assist_cmd.add_argument("--tts-model-dir", type=Path, help="Local MMS hub or Indic-TTS checkpoint directory.")
     assist_cmd.add_argument("--tts-cache-dir", type=Path, help="Directory for generated question/read-back WAV cache.")
     assist_cmd.add_argument(
         "--question-audio-dir",

@@ -276,7 +276,10 @@ class InteractiveFormAssistant:
                     audio_path=payload if kind == "audio" else None,
                     kannada_text=payload if kind == "text" else None,
                     confirmed_values=draft.confirmed,
-                    skip_translation=self.skip_translation,
+                    skip_translation=self.skip_translation or (
+                        self.pipeline.lifecycle.inference_mode == "real" and
+                        template.properties[question.field_id].extractor != "text"
+                    ),
                 )
                 total_processing_ms += response.processing_times_ms.total
                 turn_ms = response.processing_times_ms.total

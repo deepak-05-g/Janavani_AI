@@ -121,7 +121,7 @@ class AudioPlaybackError(RuntimeError):
 @dataclass(frozen=True)
 class SpeechArtifact:
     path: Path
-    backend: Literal["indic-tts", "espeak-ng", "prerecorded"]
+    backend: Literal["indic-tts", "espeak-ng", "prerecorded", "mms"]
     latency_ms: float
     cached: bool
     ephemeral: bool = False
@@ -216,7 +216,7 @@ class KannadaTTSService:
     def __init__(
         self,
         *,
-        backend: Literal["indic-tts", "espeak-ng"] = "indic-tts",
+        backend: Literal["indic-tts", "espeak-ng", "mms"] = "indic-tts",
         model_dir: str | Path | None = None,
         cache_dir: str | Path | None = None,
         prerecorded_question_dir: str | Path | None = None,
@@ -224,8 +224,9 @@ class KannadaTTSService:
         synthesizer_factory=None,
         espeak_executable: str = "espeak-ng",
     ):
-        if backend not in {"indic-tts", "espeak-ng"}:
-            raise ValueError("Select the explicit `indic-tts` or `espeak-ng` local backend.")
+        if backend not in {"indic-tts", "espeak-ng", "mms"}:
+            raise ValueError("Select indic-tts, espeak-ng or mms.")
+        self.mms_cache = model_dir
         if speaker not in {"male", "female"}:
             raise ValueError("Indic-TTS speaker must be `male` or `female`.")
         self.backend = backend
@@ -291,6 +292,9 @@ class KannadaTTSService:
         return self._synthesizer
 
     def _cache_identity(self) -> str:
+        if self.backend == "mms":
+            from ai_engine.tts.model_store import MMS_MODEL_REVISION
+            return MMS_MODEL_REVISION
         if self.backend == "espeak-ng":
             return "espeak-ng-kn"
         try:
@@ -333,7 +337,16 @@ class KannadaTTSService:
                 temporary = Path(handle.name)
             keep_temporary = False
             try:
-                if self.backend == "espeak-ng":
+                if self.backend == "mms":
+                    from ai_engine.tts.synthesizer import KannadaSynthesizer
+                    from ai_engine.tts.errors import TextToSpeechError
+                    if self._synthesizer is None:
+                        self._synthesizer = KannadaSynthesizer(model_cache_dir=self.mms_cache)
+                    try:
+                        self._synthesizer.synthesize(normalized, output_path=temporary, use_cache=False)
+                    except (TextToSpeechError, OSError, RuntimeError) as exc:
+                        raise TTSUnavailableError("Check the local MMS Kannada snapshot.") from exc
+                elif self.backend == "espeak-ng":
                     self._synthesize_espeak(normalized, temporary)
                 else:
                     self._synthesize_indic_tts(normalized, temporary)

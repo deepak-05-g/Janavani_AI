@@ -1,5 +1,13 @@
 # Project progress
 
+## 2026-12-24 · Phase 1, desktop
+
+Connected real MMS synthesis to the interactive CLI, with uncached temporary read-backs. Structured interactive answers bypass neural translation. Added clipping and stationary broadband noise rejection with synthetic signal tests.
+
+- WSL Ubuntu, Python 3.11.18, i5-13500HX CPU, `HF_HUB_OFFLINE=1 JANAVANI_RUN_MMS=1 python -m pytest -q -s tests/test_tts_integration.py` passed MMS and skipped legacy Indic-TTS. With Python socket connects blocked, three uncached calls on the same fictional 2.5-acre confirmation produced non-empty 16 kHz WAVs. Wall times were 12,925.561 ms including cold load, then 1,723.059 and 1,553.786 ms. Peak pytest process RSS via getrusage was 646,508 KiB. Model [facebook/mms-tts-kan](https://huggingface.co/facebook/mms-tts-kan) revision `30e3c5d533e8c559c10bf0d25637fea51b95bd7c`, CC BY-NC 4.0.
+- Same environment, `JANAVANI_RUN_MMS=1 python -m pytest -q -rs tests` returned **224 passed and 5 skipped**. Gated ASR and translation, complete voice pipeline, approved recordings, human speech review and legacy Indic-TTS still pending. No real WER or spoken-confirmation rate measured.
+- Windows project-local SDK 35 and Gradle 8.14.3 installed. `adb devices` showed no handset. GitHub now reports write permission.
+
 ## 2026-12-24 · Baseline audit
 
 Read the brief with `pdftotext -layout ep-2.pdf -`, inspected source, dependency pins, tests and contracts, then ran `git status -sb`, `git branch -avv`, `git log --all`, `git remote add origin https://github.com/deepak-05-g/Janavani_AI.git`, `git fetch origin` and `git ls-remote origin`. Both histories were empty. See [audit and acceptance plan](AUDIT.md).

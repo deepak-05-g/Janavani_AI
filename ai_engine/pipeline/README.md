@@ -52,7 +52,9 @@ python -m ai_engine.pipeline demo --simulate
 
 ## Kannada TTS backends and model setup
 
-The default `indic-tts` backend reads local FastPitch and HiFi-GAN checkpoints only. It never downloads model files or contacts a cloud service. The official Indic-TTS repository lists Kannada (`kn`) and publishes the `kn.zip` checkpoint archive (about 1.41 GB) in its [v1 checkpoint release](https://github.com/AI4Bharat/Indic-TTS/releases/tag/v1-checkpoints-release). Extract its `kn` directory to `artifacts/models/indic-tts/kn/` (ignored by Git), with:
+The CLI defaults to [MMS Kannada](../tts/README.md) for `assist --play-audio`. Provision with `python -m ai_engine.tts download-mms`. Only question prompts are cached. The interactive real workflow uses direct extraction for structured fields and names, reserving translation for free text. The lower-level `run` command still compares both paths unless given `--skip-translation`.
+
+The optional `indic-tts` backend reads local FastPitch and HiFi-GAN checkpoints. The official Indic-TTS repository lists Kannada (`kn`) and publishes the `kn.zip` checkpoint archive (about 1.41 GB) in its [v1 checkpoint release](https://github.com/AI4Bharat/Indic-TTS/releases/tag/v1-checkpoints-release). Extract its `kn` directory to `artifacts/models/indic-tts/kn/` (ignored by Git). It should contain the following files.
 
 ```text
 kn/

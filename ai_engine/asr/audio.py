@@ -52,4 +52,14 @@ def load_wav(filename: str | Path):
         mono = resample(mono, rate, SAMPLE_RATE).clamp(-1.0, 1.0)
     if mono.std(unbiased=False).item() < MIN_RMS:
         raise InvalidAudioError("The recording is silent or too quiet. Speak closer to the microphone.")
+    # Reject severe clipping and sustained broadband noise before decoding.
+    # This is a recording-quality heuristic, not an ASR confidence score.
+    if (mono.abs() >= 0.999).float().mean().item() > 0.1:
+        raise InvalidAudioError("Recording is clipped. Move away from the microphone.")
+    if mono.numel() >= SAMPLE_RATE // 4:
+        frames = mono.flatten().unfold(0, 512, 256)
+        power = torch.fft.rfft(frames * torch.hann_window(512)).abs().square().clamp_min(1e-12)
+        flatness = power.log().mean(dim=1).exp() / power.mean(dim=1)
+        if (flatness > 0.42).float().mean().item() > 0.9:
+            raise InvalidAudioError("Too much background noise. Record again in a quieter place.")
     return mono.contiguous()

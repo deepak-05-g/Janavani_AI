@@ -46,6 +46,17 @@ def test_loads_48khz_float_wav(tmp_path):
     assert load_wav(path).shape == (1, 320)
 
 
+@pytest.mark.parametrize("kind", ["clipped", "noise"])
+def test_rejects_bad_recording(tmp_path, kind):
+    samples = np.random.default_rng(7).normal(0, 0.1, SAMPLE_RATE)
+    if kind == "clipped":
+        samples = np.sign(samples)
+    path = tmp_path / "bad.wav"
+    soundfile.write(path, samples, SAMPLE_RATE)
+    with pytest.raises(InvalidAudioError, match=kind):
+        load_wav(path)
+
+
 def test_missing_file_and_unsupported_extension(tmp_path):
     with pytest.raises(InvalidAudioError, match="does not exist"):
         load_wav(tmp_path / "missing.wav")
