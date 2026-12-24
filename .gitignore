@@ -48,6 +48,7 @@ coverage/
 *.apk
 *.aab
 *.log
+*.tsbuildinfo
 
 # Local databases and their journals
 *.db
